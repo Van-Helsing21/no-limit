@@ -1,6 +1,6 @@
 <script setup>
 import { ref, onMounted } from "vue";
-import { RouterLink } from "vue-router";
+import { RouterLink, RouterView } from "vue-router";
 import { Button } from "@/components/ui/button";
 
 // États de la séquence d'animation
@@ -26,6 +26,7 @@ onMounted(() => {
 
 <template>
   <div
+    v-if="$route.name === 'home'"
     class="relative min-h-[100dvh] w-full overflow-x-hidden bg-slate-950 flex flex-col items-center justify-between select-none"
   >
     <!-- 1. BACKGROUND -->
@@ -91,7 +92,7 @@ onMounted(() => {
           as-child
           class="font-fortnite text-2xl sm:text-3xl font-black italic uppercase tracking-wide px-8 py-6 rounded-sm bg-slate-950/35 hover:bg-slate-950/60 border border-white/20 hover:border-white/45 shadow-[0_4px_20px_rgba(0,0,0,0.3)] backdrop-blur-md -skew-x-6 transform transition-all duration-200 hover:scale-105 active:scale-95"
         >
-          <RouterLink to="/">
+          <RouterLink to="/group">
             <span
               class="inline-block skew-x-6 bg-gradient-to-b from-yellow-200 via-amber-400 to-yellow-600 bg-clip-text text-transparent drop-shadow-[0_2px_4px_rgba(0,0,0,0.85)]"
             >
@@ -116,4 +117,5 @@ onMounted(() => {
       </div>
     </div>
   </div>
+  <RouterView  />
 </template>

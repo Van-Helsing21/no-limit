@@ -35,6 +35,22 @@ a,
   }
 }
 
+@keyframes team-menu-drop {
+  from {
+    clip-path: inset(0 0 100% 0);
+    opacity: 0.5;
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+    opacity: 1;
+  }
+}
+
+.team-menu-content[data-state="open"] {
+  animation: team-menu-drop 260ms cubic-bezier(0.16, 1, 0.3, 1) both !important;
+  transform-origin: top;
+}
+
 @theme inline {
   --font-heading: var(--font-sans);
   --color-sidebar-ring: var(--sidebar-ring);
@@ -159,5 +175,10 @@ a,
   .font-fortnite {
     font-family: "Lilita One", sans-serif;
     letter-spacing: 0.05em;
+  }
+
+  .font-gaming {
+    font-family: "Orbitron", sans-serif;
+    letter-spacing: 0.04em;
   }
 }
